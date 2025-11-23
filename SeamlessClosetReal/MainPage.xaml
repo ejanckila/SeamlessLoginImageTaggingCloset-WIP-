@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SeamlessClosetReal.TaggingSystem"
+             x:Class="SeamlessClosetReal.MainPage"
+             Title="Seamless Closet">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="10" Spacing="15">
+
+            <!-- Pick Image -->
+            <Button Text="Pick Image" Command="{Binding PickImageCommand}" />
+            <Image Source="{Binding SelectedImagePath}" HeightRequest="200"/>
+
+            <!-- Tags -->
+            <Label Text="Select Tags:" FontAttributes="Bold"/>
+            <CollectionView ItemsSource="{Binding AvailableTags}" SelectionMode="None" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Orientation="Horizontal" Padding="5">
+                            <CheckBox IsChecked="{Binding IsSelected}" />
+                            <Label Text="{Binding Name}" VerticalOptions="Center"/>
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Save Button -->
+            <Button Text="Save Item" Command="{Binding SaveItemCommand}" />
+
+            <!-- Closet Display -->
+            <Label Text="Your Closet:" FontAttributes="Bold"/>
+            <CollectionView ItemsSource="{Binding Clothes}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Padding="5">
+                            <Image Source="{Binding ImagePath}" HeightRequest="100"/>
+                            <Label Text="{Binding TagsString}" FontAttributes="Italic"/>
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
+
